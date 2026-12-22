@@ -849,6 +849,46 @@
 </head>
 <body>
 
+<!-- ── CHRISTMAS OPENING PAGE (shows through Three Kings Day, Jan 6, 2027) ── -->
+<div id="xmas-splash" role="dialog" aria-modal="true" aria-labelledby="xmas-title" hidden>
+ <style>
+ #xmas-splash { position: fixed; inset: 0; z-index: 1000; background: #14201A; color: #FAF7F0; overflow-y: auto; display: flex; text-align: center; padding: 32px 20px; transition: opacity 0.6s; }
+ #xmas-splash[hidden] { display: none; }
+ #xmas-splash .xmas-inner { margin: auto; max-width: 640px; }
+ #xmas-splash img { display: block; max-width: 100%; max-height: 44vh; width: auto; margin: 0 auto 24px; border-radius: 6px; }
+ #xmas-splash h2 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: clamp(34px, 7vw, 58px); line-height: 1.1; color: #E3C27A; margin-bottom: 18px; }
+ #xmas-splash p { font-family: 'Cormorant Garamond', serif; font-size: clamp(17px, 2.6vw, 21px); line-height: 1.6; margin-bottom: 6px; }
+ #xmas-splash cite { display: block; font-style: normal; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; opacity: 0.75; margin-bottom: 28px; }
+ #xmas-splash button { font-family: 'Montserrat', sans-serif; background: #E3C27A; color: #14201A; border: 0; border-radius: 50px; padding: 15px 44px; font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; }
+ </style>
+ <div class="xmas-inner">
+  <img src="christmas.jpg" alt="Christmas at Christ and Coffee" onerror="this.remove()">
+  <h2 id="xmas-title">Wise Men Still Seek Him</h2>
+  <p>&ldquo;For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.&rdquo;</p>
+  <cite>Isaiah 9:6</cite>
+  <button type="button">Enter</button>
+ </div>
+</div>
+<script>
+(function () {
+  var splash = document.getElementById('xmas-splash');
+  if (new Date() >= new Date(2027, 0, 7)) return;   // off after Three Kings Day
+  try { if (sessionStorage.getItem('xmasSeen')) return; } catch (e) {}
+  var button = splash.querySelector('button');
+  splash.hidden = false;
+  document.body.style.overflow = 'hidden';
+  button.focus({ preventScroll: true });
+  function close() {
+    try { sessionStorage.setItem('xmasSeen', '1'); } catch (e) {}
+    document.body.style.overflow = '';
+    splash.style.opacity = '0';
+    setTimeout(function () { splash.hidden = true; }, 600);
+  }
+  button.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !splash.hidden) close(); });
+})();
+</script>
+
 <!-- NAV -->
 <nav>
  <a href="index.html" class="nav-logo">Christ and C<span class="nav-logo-o">o</span>ffee</a>
