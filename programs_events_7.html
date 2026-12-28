@@ -301,7 +301,7 @@
     <h2 class="section-title">Upcoming Events</h2>
     <div class="events-grid">
 
-      <div class="event-card">
+      <div class="event-card" data-end="2027-01-04">
         <div class="event-card-header">
           <div class="event-date">
             <div class="event-date-day" style="font-size:32px;">JAN 1&ndash;3</div>
@@ -436,5 +436,17 @@
   </div>
 </footer>
 
+<script>
+/* Auto-hide dated event cards once their data-end date arrives (YYYY-MM-DD, local time).
+   To add an expiring event: put data-end="YYYY-MM-DD" on its <div class="event-card">,
+   using the DAY AFTER the event ends. Cards without data-end (ongoing) never hide. */
+(function () {
+  var now = new Date();
+  document.querySelectorAll('.event-card[data-end]').forEach(function (card) {
+    var p = card.getAttribute('data-end').split('-');
+    if (now >= new Date(+p[0], +p[1] - 1, +p[2])) card.style.display = 'none';
+  });
+})();
+</script>
 </body>
 </html>
